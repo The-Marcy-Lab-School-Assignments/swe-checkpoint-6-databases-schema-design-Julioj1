@@ -32,8 +32,8 @@ CREATE DATABASE cooking_db;
 -- (most dependent first, so foreign key constraints aren't violated)
 -- ============================================================
 DROP TABLE IF EXISTS recipe_ingredients;
-DROP TABLE IF EXISTS ingredients;
 DROP TABLE IF EXISTS recipes;
+DROP TABLE IF EXISTS ingredients;
 DROP TABLE IF EXISTS chefs;
 
 -- ============================================================
@@ -47,7 +47,7 @@ CREATE TABLE chefs (
 );
 --  recipies
 CREATE TABLE recipes (
-    recipes_id    SERIAL PRIMARY KEY,
+    recipe_id    SERIAL PRIMARY KEY,
     title         TEXT      NOT NULL UNIQUE,
     description   TEXT      NOT NULL,
     cook_time     INTEGER   NOT NULL,
@@ -55,14 +55,14 @@ CREATE TABLE recipes (
 );
 --  ingredients
 CREATE TABLE ingredients (
-    ingredients_id   SERIAL PRIMARY KEY,
+    ingredient_id   SERIAL PRIMARY KEY,
     name             TEXT     NOT NULL UNIQUE,
     unit             TEXT     NOT NULL
 );
 -- recipe_ingredients
 CREATE TABLE recipe_ingredients(
-    recipe_ingredients_id      SERIAL PRIMARY KEY,
-    recipe_id                  INTEGER REFERENCES recipes(recipes_id) ON DELETE CASCADE,
+    recipe_ingredient_id      SERIAL PRIMARY KEY,
+    recipe_id                  INTEGER REFERENCES recipes(recipe_id) ON DELETE CASCADE,
     ingredient_id              INTEGER REFERENCES ingredients(ingredient_id) ON DELETE CASCADE,
     quantity                   INTEGER NOT NULL,
     UNIQUE (recipe_id, ingredient_id)
